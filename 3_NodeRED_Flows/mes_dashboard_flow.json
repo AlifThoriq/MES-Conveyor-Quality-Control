@@ -1,0 +1,164 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "MES Dashboard",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mqtt_in",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Receiver Data MES",
+        "topic": "polman/mes/data",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "hivemq_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "debug_node",
+                "ui_table_func"
+            ]
+        ]
+    },
+    {
+        "id": "debug_node",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 410,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ui_table_func",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Format ke Tabel",
+        "func": "// Menambahkan Timestamp otomatis\nvar date = new Date();\nvar timeString = date.toLocaleTimeString();\n\n// Format data untuk ui_table\nmsg.payload = {\n    \"Waktu\": timeString,\n    \"Conveyor\": msg.payload.conveyor,\n    \"Benda\": msg.payload.benda,\n    \"Warna\": msg.payload.warna,\n    \"Status\": \"OK\"\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 160,
+        "wires": [
+            [
+                "mes_ui_table"
+            ]
+        ]
+    },
+    {
+        "id": "mes_ui_table",
+        "type": "ui_table",
+        "z": "f6f2187d.f17ca8",
+        "group": "ui_group_prod",
+        "name": "Live Production Data",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "columns": [
+            {
+                "field": "Waktu",
+                "title": "Jam",
+                "width": "",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "Conveyor",
+                "title": "Jalur",
+                "width": "",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "Benda",
+                "title": "Tipe",
+                "width": "",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "Warna",
+                "title": "Warna",
+                "width": "",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            }
+        ],
+        "outputs": 0,
+        "cts": false,
+        "x": 640,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "hivemq_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "ui_group_prod",
+        "type": "ui_group",
+        "name": "Production Log",
+        "tab": "ui_tab_mes",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "ui_tab_mes",
+        "type": "ui_tab",
+        "name": "MES Dashboard",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    }
+]

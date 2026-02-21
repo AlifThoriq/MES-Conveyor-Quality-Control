@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MES AI CONTROL CENTER</title>
+    <style>
+        body { background-color: #1a1a1a; color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #333; padding: 20px; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        h1 { color: #f39c12; margin-bottom: 5px; }
+        p { color: #aaa; margin-bottom: 20px; }
+        
+        /* Bingkai Kamera */
+        .video-container {
+            width: 100%;
+            border: 5px solid #555;
+            border-radius: 10px;
+            overflow: hidden;
+            background: black;
+        }
+        img { width: 100%; height: auto; display: block; }
+        
+        .status-box { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: #222; 
+            border-radius: 8px; 
+            border: 1px solid #444;
+        }
+        .info { font-weight: bold; color: #00d2d3; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🏭 MES VISION CONTROL</h1>
+        <p>Politeknik Manufaktur Bandung - Automation Engineering</p>
+
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" alt="Menunggu Kamera DroidCam...">
+        </div>
+
+        <div class="status-box">
+            Status MQTT: <span class="info">TERHUBUNG (broker.hivemq.com)</span><br>
+            Mode Deteksi: <span class="info">WARNA (MERAH / BIRU)</span>
+        </div>
+    </div>
+
+</body>
+</html>
